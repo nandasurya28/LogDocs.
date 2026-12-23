@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LogDocs — Pusat Arsip Digital</title>
+<style>
+:root{--navy:#101b35;--navy2:#172746;--orange:#f47b20;--bg:#f4f6fa;--text:#1d2939;--muted:#667085;--line:#e6eaf0;--white:#fff;--green:#15966b;--red:#d9485f;--blue:#3975d7}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:Inter,Segoe UI,Arial,sans-serif;color:var(--text)}button,input,select{font:inherit}button{cursor:pointer}
+.app{min-height:100vh;display:grid;grid-template-columns:250px 1fr}.sidebar{background:linear-gradient(160deg,var(--navy),#0b1428);color:#fff;padding:25px 17px;display:flex;flex-direction:column}.brand{display:flex;align-items:center;gap:11px;padding:0 9px 30px}.logo{width:39px;height:39px;border-radius:12px;background:linear-gradient(135deg,#ff9b45,var(--orange));display:grid;place-items:center;font-weight:900;font-size:20px}.brand strong{display:block;font-size:18px;letter-spacing:.3px}.brand small{color:#aab7ce;font-size:11px}.nav-label{color:#8090ad;font-size:10px;font-weight:800;letter-spacing:1.5px;padding:13px 12px 8px}.nav button{width:100%;border:0;background:transparent;color:#c5cee0;text-align:left;padding:12px;border-radius:10px;margin:3px 0;display:flex;gap:12px;align-items:center;font-size:13px}.nav button.active,.nav button:hover{background:#263957;color:#fff}.nav .ico{width:20px;text-align:center;font-size:16px}.side-bottom{margin-top:auto;padding:15px 12px;color:#9eacc4;font-size:11px;line-height:1.6;border-top:1px solid #2a3852}
+main{min-width:0}.topbar{height:76px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 34px;position:sticky;top:0;z-index:5}.crumb{font-size:13px;color:var(--muted)}.crumb b{color:var(--text)}.profile{display:flex;align-items:center;gap:10px;font-size:12px}.avatar{width:34px;height:34px;border-radius:50%;background:#fff0e5;color:#c45c13;display:grid;place-items:center;font-weight:800}.content{padding:30px 34px;max-width:1600px;margin:auto}.welcome{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;margin-bottom:24px}.welcome h1{font-size:25px;margin:0 0 7px}.welcome p{color:var(--muted);font-size:13px;margin:0}.primary{border:0;background:var(--orange);color:#fff;padding:11px 16px;border-radius:9px;font-weight:700;font-size:12px;box-shadow:0 5px 14px #f47b2030}.primary:hover{background:#df6812}.stats{display:grid;grid-template-columns:repeat(5,1fr);gap:15px;margin-bottom:23px}.stat{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px;display:flex;justify-content:space-between;align-items:center}.stat small{display:block;color:var(--muted);font-size:11px;margin-bottom:9px}.stat strong{font-size:25px}.stat-icon{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;font-size:19px;background:#fff1e7}.stat:nth-child(2) .stat-icon{background:#eaf2ff}.stat:nth-child(3) .stat-icon{background:#e9f8f1}.stat:nth-child(4) .stat-icon{background:#f2edff}
+.panel{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden}.panel-head{padding:19px 20px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:15px}.panel-head h2{font-size:15px;margin:0}.tools{display:flex;gap:9px;flex-wrap:wrap}.search{min-width:220px;border:1px solid var(--line);border-radius:8px;padding:9px 11px;font-size:12px;outline:none}.search:focus,input:focus,select:focus{border-color:#f4a15f;box-shadow:0 0 0 3px #f47b2018}.filter{border:1px solid var(--line);border-radius:8px;padding:9px 11px;background:#fff;font-size:12px;color:#475467}.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;min-width:760px}th{text-align:left;background:#fafbfc;color:#667085;font-size:10px;letter-spacing:.5px;text-transform:uppercase;padding:13px 17px}td{padding:14px 17px;border-top:1px solid #eef0f4;font-size:12px}tr:hover td{background:#fcfdff}.doc-title{font-weight:700;color:#25334a}.doc-sub{color:#98a2b3;font-size:10px;margin-top:4px}.tag{display:inline-block;padding:5px 8px;border-radius:20px;font-size:10px;font-weight:700}.invoice{background:#fff1e7;color:#c45c13}.masuk{background:#eaf2ff;color:#2863b7}.keluar{background:#e8f7f0;color:#137a55}.status{background:#e8f7f0;color:#137a55}.empty{text-align:center;color:#98a2b3;padding:35px}.actions{display:flex;gap:6px}.mini{border:1px solid var(--line);background:#fff;border-radius:7px;padding:6px 8px;font-size:11px;color:#475467}.mini:hover{background:#f4f6fa}.danger{color:var(--red)}.footer-note{font-size:11px;color:#98a2b3;padding:14px 20px;border-top:1px solid var(--line)}
+.modal-backdrop{position:fixed;inset:0;background:#10182899;display:none;align-items:center;justify-content:center;padding:18px;z-index:20}.modal-backdrop.show{display:flex}.modal{width:min(560px,100%);background:#fff;border-radius:16px;box-shadow:0 25px 80px #0003;overflow:hidden}.modal-head{padding:19px 22px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}.modal-head h3{margin:0;font-size:16px}.close{border:0;background:transparent;font-size:22px;color:#667085}.modal-body{padding:21px 22px;display:grid;grid-template-columns:1fr 1fr;gap:14px}.field{display:flex;flex-direction:column;gap:6px}.field.full{grid-column:1/-1}.field label{font-size:11px;font-weight:700;color:#475467}.field input,.field select{border:1px solid var(--line);border-radius:8px;padding:10px;font-size:12px;outline:none;width:100%}.hint{font-size:10px;color:#98a2b3;line-height:1.5}.modal-actions{padding:15px 22px;border-top:1px solid var(--line);display:flex;justify-content:flex-end;gap:9px}.secondary{border:1px solid var(--line);background:#fff;border-radius:8px;padding:10px 14px;font-size:12px}.toast{position:fixed;right:22px;bottom:22px;background:#172746;color:#fff;padding:12px 17px;border-radius:9px;font-size:12px;box-shadow:0 10px 30px #0002;opacity:0;transform:translateY(10px);transition:.25s;z-index:30}.toast.show{opacity:1;transform:translateY(0)}.mobile-menu{display:none}
+@media(max-width:1100px){.stats{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:900px){.app{grid-template-columns:1fr}.sidebar{display:none}.topbar{padding:0 18px}.content{padding:22px 18px}.stats{grid-template-columns:repeat(2,1fr)}.mobile-menu{display:inline-block;border:0;background:none;font-size:20px}.welcome{align-items:flex-start}.panel-head{align-items:flex-start;flex-direction:column}.tools{width:100%}.search{flex:1;min-width:140px}}
+@media(max-width:520px){.stats{grid-template-columns:1fr 1fr;gap:9px}.stat{padding:13px}.stat strong{font-size:21px}.welcome h1{font-size:21px}.welcome{flex-direction:column}.modal-body{grid-template-columns:1fr}.field.full{grid-column:auto}.profile span{display:none}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar">
+  <div class="brand"><div class="logo">L</div><div><strong>LogDocs</strong><small>DIGITAL ARCHIVE SYSTEM</small></div></div>
+  <div class="nav-label">MENU UTAMA</div>
+  <nav class="nav">
+    <button class="active" data-filter="semua"><span class="ico">▦</span> Dashboard & Semua Arsip</button>
+    <button data-filter="Invoice"><span class="ico">▤</span> Arsip Invoice</button>
+    <button data-filter="Surat Jalan Masuk"><span class="ico">↙</span> Surat Jalan Masuk</button>
+    <button data-filter="Surat Jalan Keluar"><span class="ico">↗</span> Surat Jalan Keluar</button>
+    <button data-filter="SPK"><span class="ico">▣</span> Arsip Surat Perintah Kerja</button>
+  </nav>
+  <div class="nav-label">PENGELOLAAN</div>
+  <nav class="nav"><button id="backupBtn"><span class="ico">⇩</span> Cadangkan Data</button><button id="restoreBtn"><span class="ico">⇧</span> Pulihkan Data</button></nav>
+  <div class="side-bottom">LogDocs v1.0<br>Arsip digital dalam satu tempat.<br>© 2026</div>
+</aside>
+<main>
+<header class="topbar"><div><button class="mobile-menu" onclick="alert('Gunakan menu navigasi pada tampilan desktop untuk memilih kategori.')">☰</button><span class="crumb">Workspace / <b id="crumb">Dashboard</b></span></div><div class="profile"><div class="avatar">AD</div><span><b>Administrator</b><br><small style="color:#98a2b3">Pengelola Arsip</small></span></div></header>
+<section class="content">
+  <div class="welcome"><div><h1>Pusat Arsip Digital</h1><p>Kelola invoice, surat jalan, dan Surat Perintah Kerja (SPK) dalam satu arsip digital.</p></div><button class="primary" id="addBtn">＋ Tambah Dokumen</button></div>
+  <div class="stats">
+    <div class="stat"><div><small>Total Dokumen</small><strong id="totalCount">0</strong></div><div class="stat-icon">▤</div></div>
+    <div class="stat"><div><small>Invoice</small><strong id="invoiceCount">0</strong></div><div class="stat-icon">▧</div></div>
+    <div class="stat"><div><small>Surat Jalan Masuk</small><strong id="inCount">0</strong></div><div class="stat-icon">↙</div></div>
+    <div class="stat"><div><small>Surat Jalan Keluar</small><strong id="outCount">0</strong></div><div class="stat-icon">↗</div></div>
+    <div class="stat"><div><small>Arsip SPK</small><strong id="spkCount">0</strong></div><div class="stat-icon">▣</div></div>
+  </div>
+  <div class="panel" id="spkRecap" style="margin-bottom:18px;display:none">
+    <div class="panel-head"><div><h2>Rekap Nilai SPK per Tahun</h2><div style="font-size:11px;color:#98a2b3;margin-top:5px">Akumulasi nilai SPK berdasarkan tahun tanggal SPK</div></div></div>
+    <div class="table-wrap"><table style="min-width:420px"><thead><tr><th>Tahun</th><th>Jumlah SPK</th><th>Total Nilai SPK</th></tr></thead><tbody id="spkRecapRows"></tbody></table></div>
+  </div>
+  <div class="panel">
+    <div class="panel-head"><div><h2 id="tableTitle">Semua Dokumen</h2><div style="font-size:11px;color:#98a2b3;margin-top:5px">Daftar dokumen yang tersimpan pada arsip digital</div></div><div class="tools"><input class="search" id="searchInput" placeholder="Cari nomor, nama, atau perusahaan..."><select class="filter" id="typeFilter"><option value="semua">Semua kategori</option><option>Invoice</option><option>Surat Jalan Masuk</option><option>Surat Jalan Keluar</option><option value="SPK">Surat Perintah Kerja (SPK)</option></select></div></div>
+    <div class="table-wrap"><table id="mainTable"><thead><tr><th>Dokumen</th><th>Kategori</th><th>Nomor Dokumen</th><th>Tanggal</th><th>Perusahaan / Pihak</th><th>Lampiran</th><th>Aksi</th></tr></thead><tbody id="documentRows"></tbody></table></div>
+    <div class="footer-note" id="resultInfo">Menampilkan 0 dokumen</div>
+  </div>
+  <p class="hint" style="margin:15px 2px">Catatan: versi HTML ini menyimpan data di browser perangkat ini (localStorage), bukan database online. Untuk penggunaan perusahaan secara online dan multi-pengguna, diperlukan pemasangan backend serta database/server.</p>
+</section>
+</main>
+</div>
+<div class="modal-backdrop" id="modalBackdrop">
+<div class="modal">
+  <div class="modal-head"><h3>Tambah Dokumen Arsip</h3><button class="close" id="closeModal">×</button></div>
+  <form id="docForm">
+    <div class="modal-body">
+      <div class="field"><label>Kategori Dokumen *</label><select id="docType" required><option value="Invoice">Invoice</option><option value="Surat Jalan Masuk">Surat Jalan Masuk</option><option value="Surat Jalan Keluar">Surat Jalan Keluar</option></select></div>
+      <div class="field"><label>Tanggal Dokumen *</label><input type="date" id="docDate" required></div>
+      <div class="field"><label>Nomor Dokumen *</label><input id="docNumber" placeholder="Contoh: INV/001/2026" required></div>
+      <div class="field"><label>Perusahaan / Pihak</label><input id="docParty" placeholder="Nama perusahaan atau penerima"></div>
+      <div class="field full" id="spkJobField" style="display:none"><label>Nama Pekerjaan / Proyek</label><input id="spkJob" placeholder="Contoh: Pekerjaan pembangunan gedung kantor"></div>
+      <div class="field" id="spkValueField" style="display:none"><label>Nilai SPK (Rp)</label><input id="spkValue" type="number" min="0" step="1" placeholder="Contoh: 150000000"></div>
+      <div class="field" id="spkYearField" style="display:none"><label>Tahun SPK</label><input id="spkYear" type="number" min="2000" max="2100" placeholder="Tahun"></div>
+      <div class="field" id="spkDeadlineField" style="display:none"><label>Akhir Pekerjaan (Target)</label><input id="spkDeadline" type="date"></div>
+      <div class="field" id="spkCompletedField" style="display:none"><label>Selesai Pekerjaan (Aktual)</label><input id="spkCompleted" type="date"></div>
+      <div class="field" id="spkStatusField" style="display:none"><label>Status Pekerjaan</label><select id="spkStatus"><option>Belum Mulai</option><option selected>Dalam Pengerjaan</option><option>Selesai</option><option>Terlambat</option></select></div>
+      <div class="field full"><label>Keterangan</label><input id="docNote" placeholder="Catatan singkat dokumen (opsional)"></div>
+      <div class="field full"><label>File Dokumen (PDF, Word, Excel, atau gambar)</label><input type="file" id="docFile" accept=".pdf,.doc,.docx,.xls,.xlsx,.jpg,.jpeg,.png"><div class="hint">File berukuran maksimal 5 MB untuk penyimpanan demo browser. Simpan juga salinan asli di penyimpanan perusahaan.</div></div>
+    </div>
+    <div class="modal-actions"><button type="button" class="secondary" id="cancelBtn">Batal</button><button class="primary" type="submit">Simpan Dokumen</button></div>
+  </form>
+</div>
+</div>
+<input type="file" id="restoreFile" accept="application/json" hidden>
+<div class="toast" id="toast"></div>
+<script>const STORAGE_KEY = "logdocs_archives_v1";
+let documents = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+let activeCategory = "semua";
+const $ = id => document.getElementById(id);
+const escapeHTML = value => String(value ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const rupiah = value => new Intl.NumberFormat("id-ID",{style:"currency",currency:"IDR",maximumFractionDigits:0}).format(Number(value)||0);
+function save(){localStorage.setItem(STORAGE_KEY,JSON.stringify(documents));render();}
+function notify(message){const t=$("toast");t.textContent=message;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),2600);}
+function formatDate(date){if(!date)return "-";return new Date(date+"T00:00:00").toLocaleDateString("id-ID",{day:"2-digit",month:"short",year:"numeric"});}
+function updateSPKFields(){const show=$("docType").value==="SPK";["spkJob","spkValue","spkYear","spkDeadline","spkCompleted","spkStatus"].forEach(id=>{$(id).closest(".field").style.display=show?"flex":"none";});if(show&&$("docDate").value)$("spkYear").value=$("docDate").value.slice(0,4);}
+function renderRecap(spks){const recap={};spks.forEach(d=>{const y=String(d.year||(d.date||"").slice(0,4)||"-");if(!recap[y])recap[y]={count:0,total:0};recap[y].count++;recap[y].total+=Number(d.value)||0;});const years=Object.keys(recap).sort((a,b)=>b.localeCompare(a));$("spkRecapRows").innerHTML=years.length?years.map(y=>`<tr><td><b>${escapeHTML(y)}</b></td><td>${recap[y].count} SPK</td><td><b>${rupiah(recap[y].total)}</b></td></tr>`).join(""):'<tr><td colspan="3" class="empty">Belum ada data SPK.</td></tr>';}
+function render(){
+  $("totalCount").textContent=documents.length;$("invoiceCount").textContent=documents.filter(d=>d.type==="Invoice").length;$("inCount").textContent=documents.filter(d=>d.type==="Surat Jalan Masuk").length;$("outCount").textContent=documents.filter(d=>d.type==="Surat Jalan Keluar").length;
+  const spks=documents.filter(d=>d.type==="SPK");$("spkCount").textContent=spks.length;$("spkRecap").style.display=(activeCategory==="SPK"||activeCategory==="semua")?"block":"none";renderRecap(spks);
+  const q=$("searchInput").value.toLowerCase(),type=$("typeFilter").value;
+  const filtered=documents.filter(d=>(activeCategory==="semua"||d.type===activeCategory)&&(type==="semua"||d.type===type)&&[d.number,d.party,d.note,d.name,d.job,d.year,d.status].join(" ").toLowerCase().includes(q));
+  const spkView=activeCategory==="SPK";$("tableTitle").textContent=activeCategory==="semua"?"Semua Dokumen":spkView?"Arsip Surat Perintah Kerja (SPK)":activeCategory;$("crumb").textContent=activeCategory==="semua"?"Dashboard":spkView?"Arsip SPK":activeCategory;
+  $("mainTable").querySelector("thead").innerHTML=spkView?'<tr><th>Nama Pekerjaan</th><th>No. SPK</th><th>Tanggal SPK</th><th>Nilai SPK</th><th>Akhir Pekerjaan</th><th>Selesai Aktual</th><th>Status</th><th>Lampiran</th><th>Aksi</th></tr>':'<tr><th>Dokumen</th><th>Kategori</th><th>Nomor Dokumen</th><th>Tanggal</th><th>Perusahaan / Pihak</th><th>Lampiran</th><th>Aksi</th></tr>';
+  $("documentRows").innerHTML=filtered.length?filtered.sort((a,b)=>(b.date||"").localeCompare(a.date||"")).map(d=>{const file=d.fileData?`<button class="mini" onclick="openFile('${d.id}')">Lihat file</button>`:'<span style="color:#98a2b3">Tidak ada</span>';
+    if(spkView){const status=d.completed?"Selesai":(d.deadline&&d.deadline<new Date().toISOString().slice(0,10)&&d.status!=="Selesai"?"Terlambat":(d.status||"Dalam Pengerjaan"));const cls=status==="Selesai"?"status":status==="Terlambat"?"invoice":"masuk";return `<tr><td><div class="doc-title">${escapeHTML(d.job||d.note||"-")}</div><div class="doc-sub">${escapeHTML(d.party||"-")} · ${escapeHTML(d.year||"")}</div></td><td><b>${escapeHTML(d.number)}</b></td><td>${formatDate(d.date)}</td><td><b>${rupiah(d.value)}</b></td><td>${formatDate(d.deadline)}</td><td>${formatDate(d.completed)}</td><td><span class="tag ${cls}">${escapeHTML(status)}</span></td><td>${file}</td><td><button class="mini danger" onclick="deleteDoc('${d.id}')">Hapus</button></td></tr>`;}
+    return `<tr><td><div class="doc-title">${escapeHTML(d.name||d.number)}</div><div class="doc-sub">${escapeHTML(d.note||"Tanpa keterangan")}</div></td><td><span class="tag ${d.type==="Invoice"?"invoice":d.type==="Surat Jalan Masuk"?"masuk":"keluar"}">${escapeHTML(d.type)}</span></td><td>${escapeHTML(d.number)}</td><td>${formatDate(d.date)}</td><td>${escapeHTML(d.party||"-")}</td><td>${file}</td><td><button class="mini danger" onclick="deleteDoc('${d.id}')">Hapus</button></td></tr>`;
+  }).join(""):`<tr><td colspan="${spkView?9:7}" class="empty">Belum ada dokumen. Klik “Tambah Dokumen” untuk mulai mengarsipkan.</td></tr>`;
+  $("resultInfo").textContent=`Menampilkan ${filtered.length} dari ${documents.length} dokumen`;
+}
+function openModal(){$("docForm").reset();$("docDate").value=new Date().toISOString().slice(0,10);updateSPKFields();$("modalBackdrop").classList.add("show");}
+function closeModal(){$("modalBackdrop").classList.remove("show");}
+$("addBtn").addEventListener("click",openModal);$("closeModal").addEventListener("click",closeModal);$("cancelBtn").addEventListener("click",closeModal);$("modalBackdrop").addEventListener("click",e=>{if(e.target===$("modalBackdrop"))closeModal();});$("docType").addEventListener("change",updateSPKFields);$("docDate").addEventListener("change",updateSPKFields);
+$("docForm").addEventListener("submit",async e=>{e.preventDefault();const file=$("docFile").files[0];if(file&&file.size>5*1024*1024){notify("File melebihi batas 5 MB.");return;}const type=$("docType").value;if(type==="SPK"&&!$("spkJob").value.trim()){notify("Nama pekerjaan wajib diisi untuk SPK.");return;}if(type==="SPK"&&$("spkDeadline").value&&$("spkCompleted").value&&$("spkCompleted").value>$("spkDeadline").value&&!confirm("Tanggal selesai aktual melewati target. Simpan data ini?"))return;
+  let fileData=null;if(file)fileData=await new Promise((resolve,reject)=>{const r=new FileReader();r.onload=()=>resolve(r.result);r.onerror=reject;r.readAsDataURL(file);});
+  const d={id:crypto.randomUUID?crypto.randomUUID():String(Date.now()),type,date:$("docDate").value,number:$("docNumber").value.trim(),party:$("docParty").value.trim(),note:$("docNote").value.trim(),name:file?.name||"",fileData};if(type==="SPK"){d.job=$("spkJob").value.trim();d.value=Number($("spkValue").value)||0;d.year=$("spkYear").value||d.date.slice(0,4);d.deadline=$("spkDeadline").value;d.completed=$("spkCompleted").value;d.status=d.completed?"Selesai":$("spkStatus").value;}documents.push(d);save();closeModal();notify("Dokumen berhasil disimpan.");});
+function deleteDoc(id){const d=documents.find(x=>x.id===id);if(!d)return;if(confirm(`Hapus dokumen "${d.number}"?`)){documents=documents.filter(x=>x.id!==id);save();notify("Dokumen dihapus.");}}
+function openFile(id){const d=documents.find(x=>x.id===id);if(!d?.fileData)return;const w=window.open();if(!w){notify("Izinkan pop-up untuk membuka file.");return;}w.document.write(`<title>${escapeHTML(d.name)}</title><iframe src="${d.fileData}" style="border:0;width:100%;height:100vh"></iframe>`);w.document.close();}
+document.querySelectorAll(".nav button[data-filter]").forEach(btn=>btn.addEventListener("click",()=>{document.querySelectorAll(".nav button[data-filter]").forEach(b=>b.classList.remove("active"));btn.classList.add("active");activeCategory=btn.dataset.filter;$("typeFilter").value="semua";render();}));$("searchInput").addEventListener("input",render);$("typeFilter").addEventListener("change",render);
+$("backupBtn").addEventListener("click",()=>{const blob=new Blob([JSON.stringify(documents,null,2)],{type:"application/json"});const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="backup-logdocs.json";a.click();URL.revokeObjectURL(a.href);notify("File cadangan dibuat.");});$("restoreBtn").addEventListener("click",()=>$("restoreFile").click());$("restoreFile").addEventListener("change",async e=>{const file=e.target.files[0];if(!file)return;try{const data=JSON.parse(await file.text());if(!Array.isArray(data))throw Error();if(confirm("Pulihkan data akan mengganti daftar arsip saat ini. Lanjutkan?")){documents=data;save();notify("Data berhasil dipulihkan.");}}catch{notify("File cadangan tidak valid.");}e.target.value="";});render();
+</script>
+</body>
+</html>
